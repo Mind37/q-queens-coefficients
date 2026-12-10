@@ -4,6 +4,7 @@
 
 Archived at Zenodo: [10.5281/zenodo.25072431](https://doi.org/10.5281/zenodo.25072431) always resolves to the latest
 version.
+- **Version 1.0.2** revises the paper's introduction (history and background); code and data are unchanged.
 - **Version 1.0.1** adds this DOI to the paper; code and data are unchanged.
 - **Version 1.0.0** is [10.5281/zenodo.25072432](https://doi.org/10.5281/zenodo.25072432).
 

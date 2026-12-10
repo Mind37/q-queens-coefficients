@@ -114,8 +114,36 @@ exponential formula, intersection lattice, Ehrhart theory, nightrider.
 
 \section{Introduction}\label{introduction}
 
-Place \(q\) queens on an \(n \times n\) board so that no two share a
-row, a column or a diagonal, and let \(a_q(n)\) be the number of ways.
+The eight queens puzzle asks for a way to place eight queens on a
+chessboard so that no two attack each other, that is, no two share a
+row, a column or a diagonal. Max Bezzel posed it in 1848; Franz Nauck
+published all 92 solutions in 1850 and asked the same question for \(n\)
+queens on an \(n \times n\) board {[}13{]}. That question is still open
+in an important sense: the number of solutions is known exactly only for
+\(n \le 29\) (OEIS A000170 {[}11{]}), and its rate of growth was
+determined only in 2021 {[}14{]}.
+
+A second line of work fixes the number of queens and lets the board
+grow. Let \(a_q(n)\) be the number of ways to place \(q\) queens on an
+\(n \times n\) board so that no two attack each other. Lucas found
+\(a_2(n)\) in 1891 and Landau \(a_3(n)\) in 1896. Formulas for four,
+five and six queens were found by computer, by Kotěšovec and Karavaev,
+between 1992 and 2010 {[}8{]}, and the cases \(q = 7\) and \(q = 8\)
+were settled recently {[}12, 9{]}. Each of these formulas is a separate
+and rapidly growing object: the one for eight queens has a recurrence of
+order 477 and a period of 232,792,560.
+
+This paper asks instead what can be said for every \(q\) at once about
+large boards. Most sets of \(q\) squares contain no attacking pair, so
+\(a_q(n)\) is close to \(\binom{n^2}{q} \approx n^{2q}/q!\), and the
+corrections come from the placements in which a few queens attack. There
+are \(n(n-1)(5n-1)/3 \approx \tfrac53 n^3\) attacking pairs of squares,
+and each extends to about \(n^{2q-4}/(q-2)!\) placements of \(q\)
+queens, which gives the second term \(-\tfrac53\, n^{2q-1}/(q-2)!\).
+Each further term accounts for finer interactions: two attacking pairs,
+three queens on one line, and so on. The question is how far this
+expansion can be carried for general \(q\).
+
 For each fixed \(q\), Chaiken, Hanusa and Zaslavsky {[}3{]} showed,
 using the inside-out polytopes of Beck and Zaslavsky {[}1{]}, that
 \(a_q(n)\) is a quasipolynomial in \(n\) of degree \(2q\):
@@ -522,11 +550,17 @@ Zenodo, 2026, doi:10.5281/zenodo.24991427.
 \(n \times n\) board: exact generating functions, Zenodo, 2026,
 doi:10.5281/zenodo.25069434.
 
-{[}11{]} The On-Line Encyclopedia of Integer Sequences, A036464,
-A047659, A061994, A108792, A176186, \url{https://oeis.org}.
+{[}11{]} The On-Line Encyclopedia of Integer Sequences, A000170,
+A036464, A047659, A061994, A108792, A176186, \url{https://oeis.org}.
 
 {[}12{]} B. Parker, Seven nonattacking queens on an \(n \times n\)
 board: the exact generating function and a minimal recurrence of order
 197, Zenodo, 2026, doi:10.5281/zenodo.24911089.
+
+{[}13{]} J. Bell and B. Stevens, A survey of known results and research
+areas for \(n\)-queens, \emph{Discrete Math.} 309(1) (2009), 1--31.
+
+{[}14{]} M. Simkin, The number of \(n\)-queens configurations,
+\emph{Adv. Math.} 427 (2023), 109127. arXiv:2107.13460.
 
 \end{document}
