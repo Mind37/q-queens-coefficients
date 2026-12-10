@@ -18,13 +18,15 @@ for i in (1, 2, 3):
     top = {m: v for m, v in zip(ms, rows[0])}[2 * i]
     ok &= top == Fr(-5, 6) ** i / factorial(i)
 print('Part V Thm 7.2 (top terms (-5/6)^i/i!):', ok)
+allok = ok
 ms, rows, _ = res[2]
 def chz_gamma2(q, k=4, l=(2, 2, 2)):
     lin = Fr(k, 8) + Fr(11 * l[0], 32) + Fr(53 * l[1], 144) + Fr(27 * l[2], 80)
     return (Fr(5 * k, 24) ** 2 * (q - 2) * (q - 3) + lin * (q - 2) + (k - 1)) / (2 * factorial(q - 2))
-print('Part V Thm 7.3 (gamma_2) for q = 2..12:', all(
-    sum(v * falling(q, m) for m, v in zip(ms, rows[r])) / factorial(q) == chz_gamma2(q) for q in range(2, 13) for r in range(L)))
-allok = True
+ok2 = all(sum(v * falling(q, m) for m, v in zip(ms, rows[r])) / factorial(q) == chz_gamma2(q)
+          for q in range(2, 13) for r in range(L))
+print('Part V Thm 7.3 (gamma_2) for q = 2..12:', ok2)
+allok &= ok2
 for q in (2, 3, 4):
     P, Dq = (list(map(int, line.split())) for line in open(os.path.join(D, f'gf_q{q}.txt')).read().split('\n')[:2])
     act = top_coeffs(P, Dq, q, 3)
@@ -35,3 +37,4 @@ for q in (2, 3, 4):
             if pred != act[r][i]:
                 allok = False; print('MISMATCH', q, r, i, pred, act[r][i])
 print('gamma_1..gamma_3 equal the exact generating functions for q = 2, 3, 4, every n mod 6:', allok)
+raise SystemExit(0 if allok else 1)

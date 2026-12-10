@@ -1,0 +1,6 @@
+q=2: period 1, gamma_0..gamma_4 by interpolation on every residue class: all equal
+q=3: period 2, gamma_0..gamma_6 by interpolation on every residue class: all equal
+q=4: period 6, gamma_0..gamma_7 by interpolation on every residue class: all equal
+q=5: period 60, gamma_0..gamma_7 by interpolation on every residue class: all equal
+q=6: period 840, gamma_0..gamma_7 by interpolation on every residue class: all equal
+ALL MATCH

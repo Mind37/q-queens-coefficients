@@ -169,6 +169,8 @@ def main(imax=None, quiet=False, src=None, fit_max=5):
         Lk[k], Ck[k] = 6, analytic(k, e_min)
         print(f'C_{k}: coefficients of n^{e_min - 1}..n^{k + 1} from poles of order >= {e_min}: '
               + '; '.join(f'r={r}: ' + ', '.join(str(x) for x in Ck[k][r][e_min - 1:]) for r in range(6)), flush=True)
+    global LAST_CK
+    LAST_CK = (Ck, Lk)
     L = lcm(*Lk.values())
     results = {}
     for i in range(1, imax + 1):

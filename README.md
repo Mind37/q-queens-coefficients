@@ -4,6 +4,9 @@
 
 Archived at Zenodo: [10.5281/zenodo.25072431](https://doi.org/10.5281/zenodo.25072431) always resolves to the latest
 version.
+- **Version 1.0.3** revises the paper after review: fuller explanations (component factorisation, pole-order bounds,
+  conventions), tables of the connected coefficients used and a worked γ₄, and a corollary on the Φ₂ and Φ₃ factors of
+  the denominator. It adds `check_by_interpolation.py`, and the checks now exit nonzero on any mismatch.
 - **Version 1.0.2**, [10.5281/zenodo.25072645](https://doi.org/10.5281/zenodo.25072645), revises the paper's introduction (history and background); code and data are unchanged.
 - **Version 1.0.1** adds this DOI to the paper; code and data are unchanged.
 - **Version 1.0.0** is [10.5281/zenodo.25072432](https://doi.org/10.5281/zenodo.25072432).
@@ -17,6 +20,8 @@ q!·γ₄ = 11(q)₃ + 729/8 (q)₄ + 21799/180 (q)₅ + 14017/288 (q)₆ + 1525
 where (q)_m = q(q−1)⋯(q−m+1).
 - **Periods in n:** γ₄ is constant, γ₅ and γ₆ have period 2, and γ₇ has period 6.
 - **Nightriders:** the full γ₃ for every q.
+- **Denominator:** the reduced denominator of Σ a_q(n) xⁿ contains Φ₃ with multiplicity exactly 2q − 6 for every q ≥ 4
+  (and Φ₂ with multiplicity 2q − 4 for q ≥ 3), as Kotěšovec conjectured.
 
 The paper is [`paper/gamma-paper.pdf`](paper/gamma-paper.pdf).
 
@@ -35,6 +40,7 @@ Only the Python 3 standard library is needed. Everything takes under a minute.
 python3 gamma_from_connected.py 7    # q!·gamma_i for i <= 7, every q  (outputs/gamma_q_all.txt)
 python3 check_against_gf.py          # check against the exact generating functions, q = 2..8 (outputs/check_against_gf.log)
 python3 nightriders_gamma.py         # nightrider gamma_1..gamma_3, with checks (outputs/nightriders_gamma.log)
+python3 check_by_interpolation.py    # independent check, no shared pole code: q = 2..6 (outputs/check_by_interpolation.log)
 paper/build.sh                       # tables from the computation, then pandoc and tectonic
 ```
 
@@ -43,6 +49,7 @@ order 1, 2, 3 and 6. It reads off γ₀ … γ₇ in every residue class of n mo
 - **Result:** all agree for q = 2, …, 8.
 - **Independence:** the generating functions for q ≤ 6 are from the OEIS (Lucas, Landau, Kotěšovec, Karavaev), not
   from our computation.
+- **Exit status:** each check script exits with status 1 if anything disagrees.
 
 ## Contents
 
@@ -51,6 +58,7 @@ order 1, 2, 3 and 6. It reads off γ₀ … γ₇ in every residue class of n mo
 | `gamma_from_connected.py` | The reduction (Theorem 2). C₂ to C₅ are interpolated exactly on each residue class. C₆ to C₈ enter only through their top coefficients, taken from the exact principal parts. |
 | `poles.py` | Exact principal parts at roots of unity of order 1, 2, 3 and 6, in ℚ(ω), ω = e^{2πi/3}. |
 | `check_against_gf.py` | The check against the exact generating functions. |
+| `check_by_interpolation.py` | A second check that does not use `poles.py`: for q = 2..6 it interpolates each exact generating function on every residue class mod its period and compares the top eight coefficients. |
 | `nightriders_gamma.py` | The nightrider γ₁ to γ₃, checked against Part V (Thms 7.2, 7.3) and the generating functions for q = 2, 3, 4. |
 | `outputs/` | The output of the three scripts. |
 | `paper/` | The paper (PDF, LaTeX, Markdown). `make_tables.py` writes its Tables 1–3 directly from the computation. |

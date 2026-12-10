@@ -38,21 +38,12 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
-\usepackage{calc} % for calculating minipage widths
-% Correct order of tables after \paragraph or \subparagraph
-\usepackage{etoolbox}
-\makeatletter
-\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
-\makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,longtable}
+\usepackage{needspace}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
@@ -94,15 +85,19 @@ the connected contributions \(C_1, \dots, C_{i+1}\) for at most \(i+1\)
 pieces. Using the exact connected contributions computed for eight
 queens, we obtain \(\gamma_4, \gamma_5, \gamma_6, \gamma_7\) explicitly,
 for every \(q\). \(\gamma_4\) is constant in \(n\); \(\gamma_5\) and
-\(\gamma_6\) have period 2; \(\gamma_7\) has period 6. For example,
+\(\gamma_6\) have minimal period 2 for \(q \ge 3\); \(\gamma_7\) has
+minimal period 6 for \(q \ge 4\). For example,
 \[q!\,\gamma_4 = 11(q)_3 + \tfrac{729}{8}(q)_4 + \tfrac{21799}{180}(q)_5 + \tfrac{14017}{288}(q)_6
 + \tfrac{1525}{216}(q)_7 + \tfrac{625}{1944}(q)_8 .\] The formulas
 reproduce every corresponding coefficient of the exact generating
 functions for \(2 \le q \le 8\), including those for \(q \le 6\) that
 come from independent sources. The periodic part of \(\gamma_5\) has the
 opposite sign to the one stated in Part III of the series, and agrees
-with the series' own formulas for three and four queens. The same
-argument gives the full coefficient \(\gamma_3\) for nightriders.
+with the series' own formulas for three and four queens. As a
+consequence, the reduced denominator of \(\sum_n a_q(n)\,x^n\) contains
+the cyclotomic factor \(\Phi_3\) with multiplicity exactly \(2q - 6\)
+for every \(q \ge 4\), as Kotěšovec conjectured. The same argument gives
+the full coefficient \(\gamma_3\) for nightriders.
 
 \medskip
 
@@ -134,15 +129,20 @@ and rapidly growing object: the one for eight queens has a recurrence of
 order 477 and a period of 232,792,560.
 
 This paper asks instead what can be said for every \(q\) at once about
-large boards. Most sets of \(q\) squares contain no attacking pair, so
-\(a_q(n)\) is close to \(\binom{n^2}{q} \approx n^{2q}/q!\), and the
-corrections come from the placements in which a few queens attack. There
-are \(n(n-1)(5n-1)/3 \approx \tfrac53 n^3\) attacking pairs of squares,
-and each extends to about \(n^{2q-4}/(q-2)!\) placements of \(q\)
-queens, which gives the second term \(-\tfrac53\, n^{2q-1}/(q-2)!\).
-Each further term accounts for finer interactions: two attacking pairs,
-three queens on one line, and so on. The question is how far this
-expansion can be carried for general \(q\).
+large boards. For fixed \(q\), as \(n \to \infty\), most sets of \(q\)
+squares contain no attacking pair, so \(a_q(n)\) is close to
+\(\binom{n^2}{q} \approx n^{2q}/q!\), and the corrections come from the
+placements in which a few queens attack. There are
+\(n(n-1)(5n-1)/3 \approx \tfrac53 n^3\) attacking pairs of squares, and
+each extends to about \(n^{2q-4}/(q-2)!\) placements of \(q\) queens,
+which gives the second term \(-\tfrac53\, n^{2q-1}/(q-2)!\). Each
+further term accounts for finer interactions: two attacking pairs, three
+queens on one line, and so on. The question is how far this expansion
+can be carried for general \(q\). The answers below are exact formulas
+for the leading coefficients, valid for every fixed \(q\). They do not
+give the complete counting quasipolynomial for arbitrary \(q\), nor a
+uniform approximation when \(q\) grows with \(n\); in particular they
+say nothing about the classical case \(q = n\).
 
 For each fixed \(q\), Chaiken, Hanusa and Zaslavsky {[}3{]} showed,
 using the inside-out polytopes of Beck and Zaslavsky {[}1{]}, that
@@ -175,7 +175,7 @@ top coefficients. The eight-queens computation {[}9{]} produced
 for every \(q\) (Tables \ref{tab:q14} and \ref{tab:q57}). In particular:
 
 \begin{theorem}\label{thm:gamma4}
-For every $q \ge 1$ and $n \ge 1$,
+For every $q \ge 1$ and $n \ge 1$ (with $\gamma_i = 0$ for $i > 2q$),
 $$q!\,\gamma_4(q) = 11(q)_3 + \tfrac{729}{8}(q)_4 + \tfrac{21799}{180}(q)_5 + \tfrac{14017}{288}(q)_6
 + \tfrac{1525}{216}(q)_7 + \tfrac{625}{1944}(q)_8 ,$$
 \begin{align*}
@@ -183,8 +183,9 @@ q!\,\gamma_5(q; n) = {}& -\Bigl(\tfrac{43}{12} - \tfrac{(-1)^n}{4}\Bigr)(q)_3 - 
 - \tfrac{741133}{1080}(q)_5 - \tfrac{38717}{54}(q)_6 \\
 & - \tfrac{51773}{180}(q)_7 - \tfrac{14615}{288}(q)_8 - \tfrac{7625}{1944}(q)_9 - \tfrac{625}{5832}(q)_{10},
 \end{align*}
-where $(q)_m = q(q-1)\cdots(q-m+1)$. $\gamma_6$ has period 2 and $\gamma_7$ has period 6, with the coefficients in
-Table \ref{tab:q57}.
+where $(q)_m = q(q-1)\cdots(q-m+1)$. $\gamma_6$ and $\gamma_7$ are given in Table \ref{tab:q57}. For $q \ge 3$,
+$\gamma_5$ and $\gamma_6$ have minimal period 2 (for $q \le 2$ they vanish), and for $q \ge 4$, $\gamma_7$ has
+minimal period 6 (for $q \le 3$ it vanishes).
 \end{theorem}
 
 The periodic part of \(\gamma_5\) is \(+(-1)^n/(4\,(q-3)!)\). Part III
@@ -193,7 +194,8 @@ explicit formulas for three and four queens in the same series {[}6, eq.
 (5.1){]}, which contain \(+(-1)^n\, n/4\) and \(+(-1)^n\, n^3/4\), have
 our sign (Section 5).
 
-For nightriders the same method, with the connected contributions from
+For nightriders, which attack along lines of slope \(\pm 2\) and
+\(\pm 1/2\), the same method, with the connected contributions from
 {[}10{]}, gives the full \(\gamma_3\), whose periodic part was found in
 {[}6, Thm 7.3{]} (Table \ref{tab:n13}).
 
@@ -202,10 +204,13 @@ contributions}\label{the-reduction-to-connected-contributions}
 
 Label the pieces \(1, \dots, q\) and give piece \(i\) the position
 \(p_i \in \mathbb{Z}^2\). A rider has finitely many nonzero linear
-\emph{attack forms} \(\ell : \mathbb{Z}^2 \to \mathbb{Z}\); for the
-queen they are \(x\), \(y\), \(x - y\), \(x + y\). Pieces \(i\) and
-\(j\) attack along \(\ell\) when \(\ell(p_i) = \ell(p_j)\), and the
-attack arrangement in \(\mathbb{R}^{2q}\) consists of the hyperplanes
+\emph{attack forms} \(\ell : \mathbb{Z}^2 \to \mathbb{Z}\). For the
+queen they are \(x\), \(y\), \(x - y\), \(x + y\); for the nightrider,
+which moves any number of knight's steps in one direction, they are
+\(2x - y\), \(2x + y\), \(x - 2y\), \(x + 2y\), constant along the moves
+\((1, 2)\), \((1, -2)\), \((2, 1)\), \((2, -1)\). Pieces \(i\) and \(j\)
+attack along \(\ell\) when \(\ell(p_i) = \ell(p_j)\), and the attack
+arrangement in \(\mathbb{R}^{2q}\) consists of the hyperplanes
 \(H^\ell_{ij} = \{\ell(p_i) = \ell(p_j)\}\). Let \(N_q(n) = q!\,a_q(n)\)
 be the number of points of \(\{1, \dots, n\}^{2q}\) on none of them (two
 pieces on one square lie on every hyperplane of their pair, so they are
@@ -217,11 +222,27 @@ For a flat \(F\) on pieces \([k]\), let \(G_F\) be the graph on \([k]\)
 with an edge \(ij\) whenever \(F \subseteq H^\ell_{ij}\) for some
 \(\ell\); \(F\) is \emph{connected} if \(G_F\) is. Put
 \[C_k(n) = \sum_{F \text{ connected on } [k]} \mu(\hat 0, F)\, L_F(n), \qquad\text{so } C_1(n) = n^2 .\]
-Both \(\mu\) and \(L_F\) are multiplicative over the connected
-components of a flat, which gives the exponential formula {[}9, Section
-5{]}: for every \(n \ge 1\),
+Here \(F\) runs over the connected flats of the arrangement for \(k\)
+pieces, in \(\mathbb{R}^{2k}\). \(C_k\) is a signed inclusion--exclusion
+contribution, not a count of configurations; for queens,
+\(C_2(n) = -\tfrac{10}{3}n^3 + 3n^2 - \tfrac23 n\).
+
+Every flat factors along its components. Let the components of \(G_F\)
+have piece sets \(B_1, \dots, B_s\). Each equation of \(F\) involves the
+coordinates of two pieces of the same component, so
+\(F = F_1 \times \cdots \times F_s\), where \(F_j\) is a connected flat
+in the coordinates of the pieces of \(B_j\). Different components
+involve disjoint sets of coordinates, so their lattice-point counts
+multiply: \(L_F(n) = \prod_j L_{F_j}(n)\). The interval \([\hat 0, F]\)
+of the intersection lattice is the product of the intervals
+\([\hat 0, F_j]\), so \(\mu(\hat 0, F) = \prod_j \mu(\hat 0, F_j)\)
+{[}3, Section 3.2{]}. Conversely, a set partition of \([q]\) together
+with a connected flat on each block determines a flat. Grouping the
+flats in \(N_q(n)\) by the partition into components therefore gives the
+exponential formula {[}9, Section 5{]}: for every \(n \ge 1\),
 \[N_q(n) = \sum_{\pi} \prod_{B \in \pi} C_{|B|}(n), \tag{1}\] the sum
-over all set partitions \(\pi\) of \([q]\).
+over all set partitions \(\pi\) of \([q]\). For example,
+\(N_3 = C_1^3 + 3\,C_2 C_1 + C_3\).
 
 \begin{lemma}\label{lem:dim}
 A connected flat on $k$ pieces has dimension at most $k + 1$.
@@ -247,15 +268,24 @@ quasipolynomial of that degree for $t \ge 0$.
 
 Write \(C_k(n) = \sum_{t=0}^{k+1} c_{k,t}(n)\, n^{k+1-t}\) with periodic
 \(c_{k,t}\); for \(n \ge 1\) this representation is unique. In
-particular \(c_{1,0} = 1\) and \(c_{1,t} = 0\) for \(t > 0\).
+particular \(c_{1,0} = 1\) and \(c_{1,t} = 0\) for \(t > 0\), and we set
+\(c_{k,t} = 0\) for \(t < 0\) or \(t > k + 1\). We write
+\((q)_m = q(q-1)\cdots(q-m+1)\), which is 0 for integers
+\(0 \le q < m\); so in the formulas below, partitions that need more
+pieces than there are drop out automatically. Likewise
+\(a_q(n) = \sum_{i=0}^{2q} \gamma_i(q; n)\, n^{2q-i}\) for \(n \ge 1\),
+and we set \(\gamma_i = 0\) for \(i > 2q\).
+
+\Needspace{18\baselineskip}
 
 \begin{theorem}\label{thm:reduction}
 For $q \ge 1$, $i \ge 0$ and $n \ge 1$,
 $$q!\,\gamma_i(q; n) = \sum_{\lambda} \frac{(q)_{|\lambda|}}{\prod_j k_j!\, \prod_s m_\lambda(s)!}
 \sum_{t_1 + \cdots + t_r = i - \sum_j (k_j - 1)} \ \prod_{j=1}^{r} c_{k_j, t_j}(n),$$
 where $\lambda = \{k_1, \dots, k_r\}$ runs over the multisets of integers $k_j \ge 2$ with
-$\sum_j (k_j - 1) \le i$, $|\lambda| = \sum_j k_j$, and $m_\lambda(s)$ is the multiplicity of $s$ in $\lambda$.
-Consequently $q!\,\gamma_i = \sum_{m=2}^{2i} \theta_{i,m}(n)\,(q)_m$, where $\theta_{i,m}$ depends only on the top
+$\sum_j (k_j - 1) \le i$ and the $t_j$ run over nonnegative integers, including the empty multiset ($r = 0$, which contributes 1 when $i = 0$ and 0 otherwise),
+$|\lambda| = \sum_j k_j$, and $m_\lambda(s)$ is the multiplicity of $s$ in $\lambda$.
+Consequently, for $i \ge 1$, $q!\,\gamma_i = \sum_{m=2}^{2i} \theta_{i,m}(n)\,(q)_m$, where $\theta_{i,m}$ depends only on the top
 $i - k + 2$ coefficients of $C_k$ for $2 \le k \le i + 1$, and the period of $\gamma_i$ in $n$ divides the least
 common multiple of the periods of those coefficients.
 \end{theorem}
@@ -286,14 +316,24 @@ rider.
 \section{\texorpdfstring{Computing the top coefficients of
 \(C_k\)}{Computing the top coefficients of C\_k}}\label{computing-the-top-coefficients-of-c_k}
 
-The eight-queens computation {[}9{]} gives each \(C_k\), \(k \le 8\), as
-an exact rational function,
+This paper takes as input the exact generating functions of the
+connected contributions computed for eight queens {[}9{]}, archived in
+version 1.0.0 of that record (doi:10.5281/zenodo.24991428), and, for
+nightriders, those of {[}10{]}, version 1.0.0
+(doi:10.5281/zenodo.25069435). The new computation only extracts their
+top coefficients and combines them by Theorem \ref{thm:reduction}. The
+eight-queens computation gives each \(C_k\), \(k \le 8\), as an exact
+rational function, assembled from the Ehrhart series of the connected
+polytopes by pulling triangulations and half-open decompositions
+{[}7{]}:
 \[\sum_{n \ge 0} C_k(n)\, z^n = z \sum_{\kappa} \frac{\nu_\kappa(z)}{\prod_{m \in \kappa} (1 - z^m)},\]
 a sum over \emph{keys} \(\kappa\), multisets of vertex denominators,
 with integer numerators \(\nu_\kappa\). Its poles are at roots of unity
 of order dividing some \(m\), so the period of \(C_k\) divides \(L_k\),
-the least common multiple of the \(m\) that occur, and a pole at a root
-of order \(o\) has order at most \(\#\{m \in \kappa : o \mid m\}\).
+the least common multiple of the \(m\) that occur. At a primitive
+\(o\)-th root of unity the key \(\kappa\) has a pole of order at most
+\(\#\{m \in \kappa : o \mid m\}\), so \(C_k\) has a pole of order at
+most \[E_k(o) = \max_\kappa\, \#\{m \in \kappa : o \mid m\}.\]
 
 \textbf{\(C_2, \dots, C_5\).} Here \(L_k = 1, 2, 6, 60\). On each
 residue class modulo \(L_k\), \(C_k\) is a polynomial of degree at most
@@ -308,14 +348,106 @@ consistency check, the interpolants reproduce every other value up to
 \(d \ge 2k - i\). A pole of order \(e\) contributes
 \(\sum_{s \le e} c_s \binom{n+s-1}{s-1}\zeta^{-n}\), of degree at most
 \(e - 1\), so these coefficients come only from poles of order at least
-\(2k - i + 1\). For \(i = 7\) such poles occur only at roots of unity of
-order 1, 2 or 3 (checked key by key). We expand each key at those roots
-exactly, in \(\mathbb{Q}(\omega)\) with \(\omega = e^{2\pi i/3}\), and
-sum the principal parts. Where both methods apply (\(C_4\), \(C_5\), and
-\(C_6\) interpolated modulo 840) they agree.
+\(2k - i + 1\), which is \(2k - 6\) for \(i = 7\). Table \ref{tab:poles}
+shows that \(E_k(o)\) is below this for every \(o\) other than 1, 2 and
+3, so only those roots contribute (for \(C_7\) and \(C_8\), only 1 and
+2). We expand each key at those roots exactly, in \(\mathbb{Q}(\omega)\)
+with \(\omega = e^{2\pi i/3}\), and sum the principal parts. Where both
+methods apply (\(C_4\), \(C_5\), and \(C_6\) interpolated modulo 840)
+they agree.
 
-The whole computation of \(\gamma_0, \dots, \gamma_7\) takes about ten
-seconds.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pole orders for $\gamma_7$. The required order is $2k - 6$. $E_k(o)$ bounds the order of the pole of $C_k$ at a primitive $o$-th root of unity. Its maximum over all $o \notin \{1, 2, 3\}$, attained at $o = 4$, is below the required order, so no other roots contribute.}\label{tab:poles}
+\vspace{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & required & $E_k(1)$ & $E_k(2)$ & $E_k(3)$ & $\max_{o \ne 1,2,3} E_k(o)$ \\
+\midrule
+$C_6$ & 6 & 8 & 7 & 6 & 5 \\
+$C_7$ & 8 & 9 & 9 & 7 & 7 \\
+$C_8$ & 10 & 10 & 10 & 9 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Given these inputs, the derivation of \(\gamma_0, \dots, \gamma_7\)
+takes about ten seconds; producing the inputs was the eight-queens
+computation itself. Table \ref{tab:ckt} lists every coefficient
+\(c_{k,t}\) it uses, so the tables of Section 4 can be recomputed from
+Theorem \ref{thm:reduction} by hand; each has period dividing 6. Table
+\ref{tab:g4} carries out that computation for \(\gamma_4\): summing the
+last column by \(|\lambda|\) gives the coefficients of Theorem
+\ref{thm:gamma4}, for example
+\(\theta_{4,4} = \tfrac{805}{9} + \tfrac{121}{72} = \tfrac{729}{8}\).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Queens: the connected coefficients $c_{k,t}(n)$, the coefficient of $n^{k+1-t}$ in $C_k(n)$, used for $\gamma_0, \dots, \gamma_7$: those with $t \le 8 - k$. $C_1(n) = n^2$; coefficients not listed for $k \le 3$ are zero.}\label{tab:ckt}
+\vspace{4pt}
+\begin{tabular}{rrl}
+\toprule
+$k$ & $t$ & $c_{k,t}(n)$ \\
+\midrule
+2 & 0 & $-10/3$ \\
+ & 1 & $3$ \\
+ & 2 & $-2/3$ \\
+ & 3 & $0$ \\
+\addlinespace
+3 & 0 & $61/2$ \\
+ & 1 & $-73$ \\
+ & 2 & $66$ \\
+ & 3 & $-43/2 + (3/2)\,(-1)^n$ \\
+ & 4 & $3/4 - (3/4)\,(-1)^n$ \\
+\addlinespace
+4 & 0 & $-2424/5$ \\
+ & 1 & $6440/3$ \\
+ & 2 & $-37324/9$ \\
+ & 3 & $11954/3 - 60\,(-1)^n$ \\
+ & 4 & $-24388/15 + 168\,(-1)^n + (128/3)\,[3\mid n]$ \\
+\addlinespace
+5 & 0 & $33553/3$ \\
+ & 1 & $-699793/9$ \\
+ & 2 & $13692923/54$ \\
+ & 3 & $-12751820/27 + 2370\,(-1)^n$ \\
+\addlinespace
+6 & 0 & $-340864$ \\
+ & 1 & $152223586/45$ \\
+ & 2 & $-15523523014/945$ \\
+\addlinespace
+7 & 0 & $51842363/4$ \\
+ & 1 & $-155253879829/900$ \\
+\addlinespace
+8 & 0 & $-5325813865/9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The derivation of $q!\,\gamma_4$ by Theorem \ref{thm:reduction}: one row per multiset $\lambda$ of block sizes $k_j \ge 2$ with $\sum (k_j - 1) \le 4$, its weight $w = 1/(\prod k_j!\prod m_\lambda(s)!)$, the sum $S = \sum \prod c_{k_j,t_j}$ over $t_1 + \dots + t_r = 4 - \sum(k_j - 1)$, and its contribution $wS$ to $\theta_{4,|\lambda|}$. All entries are constant in $n$.}\label{tab:g4}
+\vspace{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+$\lambda$ & $|\lambda|$ & $w$ & $S$ & $wS$ \\
+\midrule
+$\{2\}$ & 2 & $1/2$ & $0$ & $0$ \\
+$\{3\}$ & 3 & $1/6$ & $66$ & $11$ \\
+$\{4\}$ & 4 & $1/24$ & $6440/3$ & $805/9$ \\
+$\{5\}$ & 5 & $1/120$ & $33553/3$ & $33553/360$ \\
+$\{2, 2\}$ & 4 & $1/8$ & $121/9$ & $121/72$ \\
+$\{2, 3\}$ & 5 & $1/12$ & $2009/6$ & $2009/72$ \\
+$\{2, 4\}$ & 6 & $1/48$ & $1616$ & $101/3$ \\
+$\{3, 3\}$ & 6 & $1/72$ & $3721/4$ & $3721/288$ \\
+$\{2, 2, 2\}$ & 6 & $1/48$ & $100$ & $25/12$ \\
+$\{2, 2, 3\}$ & 7 & $1/48$ & $3050/9$ & $1525/216$ \\
+$\{2, 2, 2, 2\}$ & 8 & $1/384$ & $10000/81$ & $625/1944$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{The coefficients}\label{the-coefficients}
 
@@ -324,112 +456,171 @@ queens, and Table \ref{tab:n13} for nightriders. Each has period
 dividing 6 and is written as
 \(a + b(-1)^n + c\,[3 \mid n] + d\,(-1)^n [3 \mid n]\).
 
-\begin{longtable}[]{@{}rrl@{}}
-\caption{Queens: \(q!\,\gamma_i(q;n) = \sum_m \theta_{i,m}(n)\,(q)_m\)
-for \(i \le 4\). The rows for \(i \le 3\) reproduce Part III;
-\(\gamma_4\) is new. \label{tab:q14}}\tabularnewline
-\toprule\noalign{}
-\(i\) & \(m\) & \(\theta_{i,m}(n)\) \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\(i\) & \(m\) & \(\theta_{i,m}(n)\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-1 & 2 & \(-5/3\) \\
-2 & 2 & \(3/2\) \\
-2 & 3 & \(61/12\) \\
-2 & 4 & \(25/18\) \\
-3 & 2 & \(-1/3\) \\
-3 & 3 & \(-73/6\) \\
-3 & 4 & \(-227/10\) \\
-3 & 5 & \(-305/36\) \\
-3 & 6 & \(-125/162\) \\
-4 & 3 & \(11\) \\
-4 & 4 & \(729/8\) \\
-4 & 5 & \(21799/180\) \\
-4 & 6 & \(14017/288\) \\
-4 & 7 & \(1525/216\) \\
-4 & 8 & \(625/1944\) \\
-\end{longtable}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Queens: $q!\,\gamma_i(q;n) = \sum_m \theta_{i,m}(n)\,(q)_m$ for $1 \le i \le 4$. The rows for $i \le 3$ reproduce Part III; $\gamma_4$ is new.}\label{tab:q14}
+\vspace{4pt}
+\begin{tabular}{rrl}
+\toprule
+$i$ & $m$ & $\theta_{i,m}(n)$ \\
+\midrule
+1 & 2 & $-5/3$ \\
+\addlinespace
+2 & 2 & $3/2$ \\
+ & 3 & $61/12$ \\
+ & 4 & $25/18$ \\
+\addlinespace
+3 & 2 & $-1/3$ \\
+ & 3 & $-73/6$ \\
+ & 4 & $-227/10$ \\
+ & 5 & $-305/36$ \\
+ & 6 & $-125/162$ \\
+\addlinespace
+4 & 3 & $11$ \\
+ & 4 & $729/8$ \\
+ & 5 & $21799/180$ \\
+ & 6 & $14017/288$ \\
+ & 7 & $1525/216$ \\
+ & 8 & $625/1944$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{longtable}[]{@{}rrl@{}}
-\caption{Queens: \(\theta_{i,m}(n)\) for \(i = 5, 6, 7\). Here
-\([3\mid n]\) is 1 when 3 divides \(n\) and 0 otherwise.
-\label{tab:q57}}\tabularnewline
-\toprule\noalign{}
-\(i\) & \(m\) & \(\theta_{i,m}(n)\) \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\(i\) & \(m\) & \(\theta_{i,m}(n)\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-5 & 3 & \(-43/12 + (1/4)\,(-1)^n\) \\
-5 & 4 & \(-4679/27\) \\
-5 & 5 & \(-741133/1080\) \\
-5 & 6 & \(-38717/54\) \\
-5 & 7 & \(-51773/180\) \\
-5 & 8 & \(-14615/288\) \\
-5 & 9 & \(-7625/1944\) \\
-5 & 10 & \(-625/5832\) \\
-6 & 3 & \(1/8 - (1/8)\,(-1)^n\) \\
-6 & 4 & \(1993/12 - (5/2)\,(-1)^n\) \\
-6 & 5 & \(13864823/6480 - (5/12)\,(-1)^n\) \\
-6 & 6 & \(170374721/32400\) \\
-6 & 7 & \(824818489/181440\) \\
-6 & 8 & \(686560471/388800\) \\
-6 & 9 & \(10651807/31104\) \\
-6 & 10 & \(58775/1728\) \\
-6 & 11 & \(38125/23328\) \\
-6 & 12 & \(3125/104976\) \\
-7 & 4 & \(-6097/90 + 7\,(-1)^n + (16/9)\,[3\mid n]\) \\
-7 & 5 & \(-1278179/324 + (61/3)\,(-1)^n\) \\
-7 & 6 & \(-16012212439/680400 + (87/16)\,(-1)^n\) \\
-7 & 7 & \(-557875985587/13608000 + (25/72)\,(-1)^n\) \\
-7 & 8 & \(-244052261/8064\) \\
-7 & 9 & \(-7642565159/680400\) \\
-7 & 10 & \(-177172991/77760\) \\
-7 & 11 & \(-24337075/93312\) \\
-7 & 12 & \(-775625/46656\) \\
-7 & 13 & \(-38125/69984\) \\
-7 & 14 & \(-15625/2204496\) \\
-\end{longtable}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Queens: $\theta_{i,m}(n)$ for $i = 5, 6, 7$. Here $[3\mid n]$ is 1 when 3 divides $n$ and 0 otherwise.}\label{tab:q57}
+\vspace{4pt}
+\begin{tabular}{rrl}
+\toprule
+$i$ & $m$ & $\theta_{i,m}(n)$ \\
+\midrule
+5 & 3 & $-43/12 + (1/4)\,(-1)^n$ \\
+ & 4 & $-4679/27$ \\
+ & 5 & $-741133/1080$ \\
+ & 6 & $-38717/54$ \\
+ & 7 & $-51773/180$ \\
+ & 8 & $-14615/288$ \\
+ & 9 & $-7625/1944$ \\
+ & 10 & $-625/5832$ \\
+\addlinespace
+6 & 3 & $1/8 - (1/8)\,(-1)^n$ \\
+ & 4 & $1993/12 - (5/2)\,(-1)^n$ \\
+ & 5 & $13864823/6480 - (5/12)\,(-1)^n$ \\
+ & 6 & $170374721/32400$ \\
+ & 7 & $824818489/181440$ \\
+ & 8 & $686560471/388800$ \\
+ & 9 & $10651807/31104$ \\
+ & 10 & $58775/1728$ \\
+ & 11 & $38125/23328$ \\
+ & 12 & $3125/104976$ \\
+\addlinespace
+7 & 4 & $-6097/90 + 7\,(-1)^n + (16/9)\,[3\mid n]$ \\
+ & 5 & $-1278179/324 + (61/3)\,(-1)^n$ \\
+ & 6 & $-16012212439/680400 + (87/16)\,(-1)^n$ \\
+ & 7 & $-557875985587/13608000 + (25/72)\,(-1)^n$ \\
+ & 8 & $-244052261/8064$ \\
+ & 9 & $-7642565159/680400$ \\
+ & 10 & $-177172991/77760$ \\
+ & 11 & $-24337075/93312$ \\
+ & 12 & $-775625/46656$ \\
+ & 13 & $-38125/69984$ \\
+ & 14 & $-15625/2204496$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{longtable}[]{@{}rrl@{}}
-\caption{Nightriders: \(\theta_{i,m}(n)\) for \(i \le 3\). The rows for
-\(i \le 2\) reproduce Part V; the constant part of \(\gamma_3\) is new.
-\label{tab:n13}}\tabularnewline
-\toprule\noalign{}
-\(i\) & \(m\) & \(\theta_{i,m}(n)\) \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\(i\) & \(m\) & \(\theta_{i,m}(n)\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-1 & 2 & \(-5/6\) \\
-2 & 2 & \(3/2\) \\
-2 & 3 & \(1871/1440\) \\
-2 & 4 & \(25/72\) \\
-3 & 2 & \(-11/12 + (1/4)\,(-1)^n\) \\
-3 & 3 & \(-397/75\) \\
-3 & 4 & \(-1686697/432000\) \\
-3 & 5 & \(-1871/1728\) \\
-3 & 6 & \(-125/1296\) \\
-\end{longtable}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Nightriders: $\theta_{i,m}(n)$ for $i \le 3$. The rows for $i \le 2$ reproduce Part V; the constant part of $\gamma_3$ is new.}\label{tab:n13}
+\vspace{4pt}
+\begin{tabular}{rrl}
+\toprule
+$i$ & $m$ & $\theta_{i,m}(n)$ \\
+\midrule
+1 & 2 & $-5/6$ \\
+\addlinespace
+2 & 2 & $3/2$ \\
+ & 3 & $1871/1440$ \\
+ & 4 & $25/72$ \\
+\addlinespace
+3 & 2 & $-11/12 + (1/4)\,(-1)^n$ \\
+ & 3 & $-397/75$ \\
+ & 4 & $-1686697/432000$ \\
+ & 5 & $-1871/1728$ \\
+ & 6 & $-125/1296$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 For queens, \(\gamma_6\) depends on \(n\) only through \(\theta_{6,3}\),
 \(\theta_{6,4}\), \(\theta_{6,5}\), and \(\gamma_7\) through
-\(\theta_{7,4}, \dots, \theta_{7,7}\). The period-3 part of \(\gamma_7\)
-comes from the cube roots of unity, the poles of order \(2q - 6\) that
-Kotěšovec's denominators predict {[}8{]}. For nightriders,
+\(\theta_{7,4}, \dots, \theta_{7,7}\). The only term of \(\gamma_7\)
+involving \([3 \mid n]\) is \(\tfrac{16}{9}[3 \mid n]\,(q)_4/q!\), and
+it comes from a single source: the term \(\tfrac{128}{3}[3 \mid n]\) of
+\(c_{4,4}\), that is, from groups of exactly four queens
+(\(\lambda = \{4\}\), weight \(1/24\)).
+
+The periodic parts determine part of the denominator of the generating
+function.
+
+\begin{corollary}\label{cor:denominator}
+Let $D_q$ be the reduced denominator of $\sum_{n \ge 0} a_q(n)\,x^n$. For $q \ge 3$ the cyclotomic factor
+$\Phi_2$ has multiplicity exactly $2q - 4$ in $D_q$, and for $q \ge 4$ the factor $\Phi_3$ has multiplicity exactly
+$2q - 6$. These are the exponents of Kotěšovec's conjectured denominator [8].
+\end{corollary}
+
+\begin{proof}
+By partial fractions, $a_q(n) = \sum_\zeta p_\zeta(n)\,\zeta^{-n}$ for large $n$, over the roots $\zeta$ of
+$D_q$ (the poles of the generating function), where $p_\zeta$ is a polynomial of degree exactly
+$\operatorname{mult}(\zeta) - 1$ because the fraction is in lowest terms. Hence
+$\gamma_i(q; n) = \sum_\zeta [n^{2q-i}]p_\zeta \cdot \zeta^{-n}$, and since the functions $n \mapsto \zeta^{-n}$
+are linearly independent, the component of the periodic function $\gamma_i$ along $\zeta^{-n}$ is
+$[n^{2q-i}]p_\zeta$. So $\operatorname{mult}(\zeta) = 2q + 1 - \min\{i : \gamma_i \text{ has a nonzero component
+along } \zeta^{-n}\}$. For $\zeta = -1$: $\gamma_0, \dots, \gamma_4$ are constant, and the $(-1)^n$ part of
+$\gamma_5$ is $1/(4\,(q-3)!) \ne 0$ for $q \ge 3$; so $\operatorname{mult}(-1) = 2q - 4$. For a primitive cube root
+of unity $\omega$: $\gamma_0, \dots, \gamma_6$ have period dividing 2, so they have no component along
+$\omega^{-n}$, while $\gamma_7$ contains $\tfrac{16}{9\,(q-4)!}[3 \mid n]$ and no other term involving $[3 \mid n]$;
+since $[3 \mid n] = (1 + \omega^{n} + \omega^{-n})/3$, its component along $\omega^{-n}$ is
+$\tfrac{16}{27\,(q-4)!} \ne 0$ for $q \ge 4$, and $\operatorname{mult}(\omega) = 2q - 6$. The same holds for
+$\omega^{-1}$, the other root of $\Phi_3$.
+\end{proof}
+
+The statement for \(\Phi_2\) already follows from Part III, which proves
+that \(\gamma_4\) is constant and that \(\gamma_5\) has a nonzero
+period-2 part {[}5{]}; the statement for \(\Phi_3\) is new.
+
+For nightriders, Theorem \ref{thm:reduction} with \(i \le 3\) needs
+\(C_2\), \(C_3\), and only the leading coefficient of \(C_4\) (Table
+\ref{tab:nckt}). \(C_2\) and \(C_3\) have periods 2 and 60 and are
+interpolated exactly; \(c_{4,0}\) comes from the poles of order 6, which
+can occur only at \(z = 1\) and \(z = -1\) (the bound \(E_4(o)\) is
+below 6 for every other \(o\)); it is constant in \(n\). The resulting
+coefficients are in Table \ref{tab:n13}; in particular
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Nightriders: the connected coefficients $c_{k,t}(n)$ used for $\gamma_0, \dots, \gamma_3$: those with $t \le 4 - k$. $C_1(n) = n^2$.}\label{tab:nckt}
+\vspace{4pt}
+\begin{tabular}{rrl}
+\toprule
+$k$ & $t$ & $c_{k,t}(n)$ \\
+\midrule
+2 & 0 & $-5/3$ \\
+ & 1 & $3$ \\
+ & 2 & $-11/6 + (1/2)\,(-1)^n$ \\
+\addlinespace
+3 & 0 & $1871/240$ \\
+ & 1 & $-794/25$ \\
+\addlinespace
+4 & 0 & $-1146697/18000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \[q!\,\gamma_3 = -\Bigl(\tfrac{11}{12} - \tfrac{(-1)^n}{4}\Bigr)(q)_2 - \tfrac{397}{75}(q)_3
 - \tfrac{1686697}{432000}(q)_4 - \tfrac{1871}{1728}(q)_5 - \tfrac{125}{1296}(q)_6 .\]
 
@@ -461,7 +652,13 @@ Kotěšovec's denominators predict {[}8{]}. For nightriders,
   confirmed by {[}9{]}. For \(q = 7\) the generating function is from
   {[}12{]}, found by a different method; for \(q = 8\) it is from
   {[}9{]}. For nightriders the same check passes for \(q = 2, 3, 4\)
-  against {[}10{]}.
+  against {[}10{]}. Because this expansion and the derivation share the
+  code for principal parts, we also checked \(q = 2, \dots, 6\) without
+  it: on each residue class modulo the period (\(1, 2, 6, 60, 840\)),
+  \(a_q(n)\) is a polynomial of degree \(2q\), which we interpolated
+  exactly from the power series of \(P_q/D_q\) (with two further values
+  per class as a check). Its top eight coefficients equal the formulas
+  in every residue class.
 \item
   \textbf{The sign in \(\gamma_5\).} The explicit three- and four-queen
   formulas {[}6, eq. (5.1){]} contain \(+(-1)^n\,n/4\) and
@@ -469,7 +666,8 @@ Kotěšovec's denominators predict {[}8{]}. For nightriders,
   \((-1)^n/(4\,(q-3)!)\) at \(q = 3, 4\), our sign. The OEIS formulas
   for \(q = 4\) and \(q = 5\) (A061994, A108792) give \(+1/4\) and
   \(+1/8\) as well. The minus sign in {[}5, Thm 3.1(III){]} and in its
-  Lemma 3.4 appears to be a misprint.
+  Lemma 3.4, which is in the published version as well as on arXiv,
+  appears to be a misprint.
 \end{enumerate}
 
 \section{Remarks}\label{remarks}
@@ -492,13 +690,12 @@ Zenodo,
 doi:\href{https://doi.org/10.5281/zenodo.25072431}{10.5281/zenodo.25072431}
 (all versions). They comprise the derivation of Theorem
 \ref{thm:reduction}, the exact principal parts, the checks of Section 5
-and the script that generates Tables \ref{tab:q14}--\ref{tab:n13};
-together they run in under a minute. The repository also holds copies of
-the inputs: the connected contributions \(C_1, \dots, C_8\) for queens
-from the eight-queens archive {[}9{]}, \(C_1, \dots, C_4\) for
-nightriders from {[}10{]}, and the exact generating functions used in
-Section 5. The code is released under the MIT license and the data under
-CC BY 4.0.
+and the script that generates every table in this paper; together they
+run in under a minute. The repository also holds copies of the inputs:
+the connected contributions \(C_1, \dots, C_8\) for queens from the
+eight-queens archive {[}9{]}, \(C_1, \dots, C_4\) for nightriders from
+{[}10{]}, and the exact generating functions used in Section 5. The code
+is released under the MIT license and the data under CC BY 4.0.
 
 \section*{Acknowledgments}\label{acknowledgments}
 \addcontentsline{toc}{section}{Acknowledgments}
@@ -517,7 +714,7 @@ and takes full responsibility for it.
 Math.} 205 (2006), 134--162.
 
 {[}2{]} T. Bogart and K. Woods, Counting with two-level polynomials,
-\emph{Electron. J. Combin.}, to appear (2026); arXiv:2507.05473.
+\emph{Electron. J. Combin.} 33(3) (2026), \#P3.18. doi:10.37236/14617.
 
 {[}3{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
 problem. I. General theory, \emph{Electron. J. Combin.} 21 (2014), no.

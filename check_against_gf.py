@@ -104,3 +104,4 @@ if __name__ == '__main__':
                     print(f'  MISMATCH q={q} n = {r} mod 6, gamma_{i}: formula {pred}, GF {actual[r][i]}')
         print(f'q={q}: gamma_0..gamma_{top}, every n mod 6: ' + ('all equal' if allok else 'see above'), flush=True)
     print('ALL MATCH' if allok else 'MISMATCHES FOUND')
+    raise SystemExit(0 if allok else 1)
