@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "The top eight coefficients of the q-queens counting quasipolynomial, for every q: paper, code and data"
+authors:
+  - family-names: Parker
+    given-names: Bill
+    affiliation: Mind37
+type: software
+license: MIT
+repository-code: "https://github.com/Mind37/q-queens-coefficients"
+version: "1.0.0"
+date-released: "2026-12-10"
+keywords:
+  - nonattacking queens
+  - quasipolynomial
+  - exponential formula
+  - Ehrhart theory
+  - nightrider

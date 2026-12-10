@@ -1,0 +1,8 @@
+q=2: gamma_0..gamma_4, every n mod 6: all equal
+q=3: gamma_0..gamma_6, every n mod 6: all equal
+q=4: gamma_0..gamma_7, every n mod 6: all equal
+q=5: gamma_0..gamma_7, every n mod 6: all equal
+q=6: gamma_0..gamma_7, every n mod 6: all equal
+q=7: gamma_0..gamma_7, every n mod 6: all equal
+q=8: gamma_0..gamma_7, every n mod 6: all equal
+ALL MATCH
