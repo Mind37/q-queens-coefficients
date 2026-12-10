@@ -227,7 +227,7 @@ nightriders would give the nightrider $\gamma_4$, whose periodic part is in [6, 
 # Code and data availability
 
 The programs and their output are on GitHub at <https://github.com/Mind37/q-queens-coefficients> and archived at
-Zenodo. They comprise the derivation of Theorem \ref{thm:reduction}, the exact principal parts, the checks of
+Zenodo, doi:[10.5281/zenodo.25072431](https://doi.org/10.5281/zenodo.25072431) (all versions). They comprise the derivation of Theorem \ref{thm:reduction}, the exact principal parts, the checks of
 Section 5 and the script that generates Tables \ref{tab:q14}--\ref{tab:n13}; together they run in under a minute.
 The repository also holds copies of the inputs: the connected contributions $C_1, \dots, C_8$ for queens from the
 eight-queens archive [9], $C_1, \dots, C_4$ for nightriders from [10], and the exact generating functions used in

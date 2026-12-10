@@ -1,5 +1,12 @@
 # The top eight coefficients of the q-queens counting quasipolynomial, for every q
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25072431.svg)](https://doi.org/10.5281/zenodo.25072431)
+
+Archived at Zenodo: [10.5281/zenodo.25072431](https://doi.org/10.5281/zenodo.25072431) always resolves to the latest
+version.
+- **Version 1.0.1** adds this DOI to the paper; code and data are unchanged.
+- **Version 1.0.0** is [10.5281/zenodo.25072432](https://doi.org/10.5281/zenodo.25072432).
+
 Let a_q(n) be the number of ways to place q nonattacking queens on an n × n board. For each q it is a
 quasipolynomial in n, a_q(n) = Σᵢ γᵢ(q; n) n^{2q−i}, and q!·γᵢ is a polynomial in q (Chaiken, Hanusa and Zaslavsky).
 Formulas were known for γ₀ to γ₃. This repository gives **γ₄, γ₅, γ₆ and γ₇ for every q**, for example
