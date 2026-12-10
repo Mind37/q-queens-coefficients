@@ -4,7 +4,7 @@
 
 Archived at Zenodo: [10.5281/zenodo.25072431](https://doi.org/10.5281/zenodo.25072431) always resolves to the latest
 version.
-- **Version 1.0.3** revises the paper after review: fuller explanations (component factorisation, pole-order bounds,
+- **Version 1.0.3**, [10.5281/zenodo.25073358](https://doi.org/10.5281/zenodo.25073358), revises the paper after review: fuller explanations (component factorisation, pole-order bounds,
   conventions), tables of the connected coefficients used and a worked γ₄, and a corollary on the Φ₂ and Φ₃ factors of
   the denominator. It adds `check_by_interpolation.py`, and the checks now exit nonzero on any mismatch.
 - **Version 1.0.2**, [10.5281/zenodo.25072645](https://doi.org/10.5281/zenodo.25072645), revises the paper's introduction (history and background); code and data are unchanged.

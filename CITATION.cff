@@ -15,6 +15,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25072645"
     description: "Version 1.0.2"
+  - type: doi
+    value: "10.5281/zenodo.25073358"
+    description: "Version 1.0.3"
 repository-code: "https://github.com/Mind37/q-queens-coefficients"
 version: "1.0.3"
 date-released: "2026-12-10"
