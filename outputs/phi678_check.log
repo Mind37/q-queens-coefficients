@@ -1,0 +1,10 @@
+q 6 order 6 pole 2 amplitude times (q-6)! agrees
+q 6 order 7 pole 2 amplitude times (q-6)! agrees
+q 6 order 8 pole 2 amplitude times (q-6)! agrees
+q 7 order 6 pole 4 amplitude times (q-6)! agrees
+q 7 order 7 pole 4 amplitude times (q-6)! agrees
+q 7 order 8 pole 4 amplitude times (q-6)! agrees
+q 8 order 6 pole 6 amplitude times (q-6)! agrees
+q 8 order 7 pole 6 amplitude times (q-6)! agrees
+q 8 order 8 pole 6 amplitude times (q-6)! agrees
+PASS

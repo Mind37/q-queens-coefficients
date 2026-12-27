@@ -1,0 +1,17 @@
+k=2: order 3, 221 terms, 215 spare, cyclotomic exponents {1: 3}, same for all primes
+   c_{2,1} = 3   (unchanged without the last prime: True)
+k=3: order 6, 221 terms, 209 spare, cyclotomic exponents {1: 4, 2: 2}, same for all primes
+   c_{3,1} = -73   (unchanged without the last prime: True)
+k=4: order 10, 221 terms, 201 spare, cyclotomic exponents {1: 5, 2: 3, 3: 1}, same for all primes
+   c_{4,1} = 6440/3   (unchanged without the last prime: True)
+k=5: order 16, 221 terms, 189 spare, cyclotomic exponents {1: 6, 2: 4, 3: 2, 4: 1}, same for all primes
+   c_{5,1} = -699793/9   (unchanged without the last prime: True)
+k=6: order 28, 221 terms, 165 spare, cyclotomic exponents {1: 7, 2: 5, 3: 3, 4: 2, 5: 1, 6: 1}, same for all primes
+   c_{6,1} = 152223586/45   (unchanged without the last prime: True)
+k=7: order 40, 221 terms, 141 spare, cyclotomic exponents {1: 8, 2: 6, 3: 4, 4: 3, 5: 2, 6: 2}, same for all primes
+   c_{7,1} = -155253879829/900   (unchanged without the last prime: True)
+k=8: order 60, 221 terms, 101 spare, cyclotomic exponents {1: 9, 2: 7, 3: 5, 4: 4, 5: 3, 6: 3, 8: 1, 10: 1}, same for all primes
+   c_{8,1} = 307044584411492/30375   (unchanged without the last prime: True)
+k=9: order 96, 221 terms, 29 spare, cyclotomic exponents {1: 10, 2: 8, 3: 6, 4: 5, 5: 4, 6: 4, 7: 1, 8: 2, 9: 1, 10: 2, 12: 1}, same for all primes
+   c_{9,1} = -5697543507717955661/8505000   (unchanged without the last prime: True)
+8 primes, 84 s, ALL CONSISTENT

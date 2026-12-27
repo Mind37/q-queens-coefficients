@@ -1,0 +1,7 @@
+q=2 residual pole order <= 0, required divisor degree 305, PASS
+q=3 residual pole order <= 0, required divisor degree 429, PASS
+q=4 residual pole order <= 0, required divisor degree 557, PASS
+q=5 residual pole order <= 1, required divisor degree 637, PASS
+q=6 residual pole order <= 3, required divisor degree 661, PASS
+q=7 residual pole order <= 5, required divisor degree 701, PASS
+q=8 residual pole order <= 7, required divisor degree 773, PASS

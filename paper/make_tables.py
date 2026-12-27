@@ -7,11 +7,13 @@ where [3|n] is 1 when 3 divides n and 0 otherwise. Tables are LaTeX floats, so n
 Placeholders in gamma-paper.md:
   <<CTABLE>>   connected coefficients c_{k,t} used for queens (Table tab:ckt)
   <<G4TABLE>>  the worked derivation of gamma_4 (tab:g4)
-  <<POLETABLE>> bounds on pole orders that exclude roots of order other than 1, 2, 3 (tab:poles)
-  <<TABLES>>   theta_{i,m} for queens (tab:q14, tab:q57) and nightriders (tab:n13)
+  <<POLETABLE>> bounds on pole orders, and the actual orders, for C_6, C_7, C_8 (tab:poles)
+  <<TABLES>>   theta_{i,m} for queens (tab:q14, tab:q57, tab:q89) and nightriders (tab:n13)
   <<NCTABLE>>  connected coefficients c_{k,t} used for nightriders (tab:nckt)
 Works both in math/q-queens/gamma (mind37) and in the Mind37/q-queens-coefficients repository.
+The queens values for i = 8, 9 and all c_{k,t} come from gamma_to_9.json (run gamma_to_9.py first).
 """
+import json
 import os
 import sys
 from collections import Counter
@@ -20,12 +22,13 @@ from itertools import combinations_with_replacement
 from math import factorial
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..'))
-os.chdir(os.path.join(HERE, '..'))
+ROOT = os.path.join(HERE, '..')
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 import gamma_from_connected as G  # noqa: E402
 
-NIGHT = next(p for p in (os.path.join(HERE, '..', 'data', 'nightriders', 'engine_k{}.txt'),
-                         os.path.join(HERE, '..', '..', 'engine', 'runs', 'nightriders', 'engine_k{}.txt'))
+NIGHT = next(p for p in (os.path.join(ROOT, 'data', 'nightriders', 'engine_k{}.txt'),
+                         os.path.join(ROOT, '..', 'engine', 'runs', 'nightriders', 'engine_k{}.txt'))
              if os.path.exists(p.format(1)))
 
 
@@ -57,6 +60,31 @@ def term(a, b, c, d):
     for p in parts[1:]:
         out += ' - ' + p[1:] if p.startswith('-') else ' + ' + p
     return out
+
+
+def wave_term(v):
+    """The same for a function of n mod 60, given by its 60 values, with three more kinds of term."""
+    def mean(d, r):
+        return sum(v[r::d]) / Fr(60 // d)
+    e, f, g = (mean(4, 0) - mean(4, 2)) / 2, (mean(4, 1) - mean(4, 3)) / 2, (mean(5, 0) - mean(1, 0)) / 2
+    u = [x - (e, f, -e, -f)[r % 4] - g * (2, 0, -1, -1, 0)[r % 5] for r, x in enumerate(v)]
+    assert all(u[r] == u[r % 6] for r in range(60)), 'other waves present'
+    h = ((u[4] + u[1]) - (u[2] + u[5])) / 4                 # coefficient of chi(n) = 0, 1, -1 (n mod 3)
+    w = [x - h * (0, 1, -1)[r % 3] for r, x in enumerate(u[:6])]
+    out = term(*decompose(w))
+    for coef, basis in ((h, '\\chi(n)'), (e, '\\cos(\\pi n/2)'), (f, '\\sin(\\pi n/2)'), (g, '\\kappa(n)')):
+        if coef:
+            a = frac(abs(coef))
+            out += (' - ' if coef < 0 else ' + ') + (f'({a})' if '/' in a else a) + '\\,' + basis
+    return out
+
+
+def split_rows(first, second, t):
+    """One table row, or two when the term has order-4 and order-5 waves and would be too wide."""
+    if '\\cos' not in t:
+        return [[first, second, f'${t}$']]
+    j = t.rindex(' + ', 0, t.index('\\cos'))
+    return [[first, second, f'${t[:j]}$'], ['', '', f'$\\quad{{}}{t[j:]}$']]
 
 
 def latex_table(label, caption, cols, header, groups):
@@ -116,10 +144,37 @@ tables = (theta_table(resq, Lq, [1, 2, 3, 4], 'tab:q14',
                                'Nightriders: $\\theta_{i,m}(n)$ for $i \\le 3$. The rows for $i \\le 2$ reproduce '
                                'Part V; the constant part of $\\gamma_3$ is new.'))
 
-ctable = ck_table(CkQ, LkQ, 7, 'tab:ckt',
-                  'Queens: the connected coefficients $c_{k,t}(n)$, the coefficient of $n^{k+1-t}$ in $C_k(n)$, used '
-                  'for $\\gamma_0, \\dots, \\gamma_7$: those with $t \\le 8 - k$. $C_1(n) = n^2$; coefficients not '
-                  'listed for $k \\le 3$ are zero.')
+NINE = json.load(open('gamma_to_9.json'))
+rows9 = []
+for i9 in (8, 9):
+    rows = []
+    for m in range(1, 2 * i9 + 1):
+        v = [Fr(NINE['theta'][r][i9][m]) for r in range(60)]
+        if any(v):
+            rows += split_rows(str(i9) if not rows else '', str(m), wave_term(v))
+    rows9.append(rows)
+for i7 in range(1, 8):
+    ms7, R7, _ = resq[i7]
+    assert all(Fr(NINE['theta'][r][i7][m]) == v for r in range(60) for m, v in zip(ms7, R7[r % Lq]))
+WAVES = ('$\\chi(n) = 0, 1, -1$ for $n \\equiv 0, 1, 2 \\pmod 3$, and $\\kappa(n) = 2, 0, -1, -1, 0$ for '
+         '$n \\equiv 0, 1, 2, 3, 4 \\pmod 5$')
+q89 = latex_table('tab:q89', 'Queens: $\\theta_{i,m}(n)$ for $i = 8, 9$. Here ' + WAVES + '.', 'rrl',
+                  ['$i$', '$m$', '$\\theta_{i,m}(n)$'], rows9)
+at = tables.index('```{=latex}', tables.index('tab:q57'))
+tables = tables[:at] + q89 + '\n' + tables[at:]
+
+groups = []
+for k in range(2, 11):
+    rows = []
+    for t in range(len(NINE['c'][str(k)][0])):
+        v = [Fr(NINE['c'][str(k)][r][t]) for r in range(60)]
+        rows += split_rows(str(k) if not rows else '', str(t), wave_term(v))
+    groups.append(rows)
+ctable = latex_table('tab:ckt',
+                     'Queens: the connected coefficients $c_{k,t}(n)$, the coefficient of $n^{k+1-t}$ in $C_k(n)$, used '
+                     'for $\\gamma_0, \\dots, \\gamma_9$: those with $t \\le 10 - k$. $C_1(n) = n^2$; coefficients not '
+                     'listed for $k \\le 4$ are zero. Here ' + WAVES + '.', 'rrl',
+                     ['$k$', '$t$', '$c_{k,t}(n)$'], groups)
 nctable = ck_table(CkN, LkN, 3, 'tab:nckt',
                    'Nightriders: the connected coefficients $c_{k,t}(n)$ used for $\\gamma_0, \\dots, \\gamma_3$: '
                    'those with $t \\le 4 - k$. $C_1(n) = n^2$.')
@@ -166,26 +221,24 @@ gtable = latex_table('tab:g4',
                      '$\\theta_{4,|\\lambda|}$. All entries are constant in $n$.',
                      'lrrrr', ['$\\lambda$', '$|\\lambda|$', '$w$', '$S$', '$wS$'], [grows])
 
-# ---- pole-order bounds for C_6, C_7, C_8
+# ---- pole-order bounds and actual orders for C_6, C_7, C_8
 prow = []
-for k in (6, 7, 8):
-    keys = G.load(k)
-    E = {}
-    for mlist, _ in keys:
-        for o in range(1, max(mlist) + 1):
-            c = sum(1 for m in mlist if m % o == 0)
-            if c:
-                E[o] = max(E.get(o, 0), c)
-    req = 2 * k - 6
-    out = max(v for o, v in E.items() if o not in (1, 2, 3))
-    assert out < req
-    prow.append([f'$C_{k}$', str(req), str(E[1]), str(E[2]), str(E[3]), str(out)])
+for k in ('6', '7', '8'):
+    req = 2 * int(k) - 8
+    cells = []
+    for o in map(str, range(1, 8)):
+        b = NINE['E'][k][o]
+        a = NINE['actual'][k].get(o)
+        assert (a is None) == (b < req)
+        cells.append(f'{b}' if a is None else f'{b} ({a or "--"})')
+    assert all(v < req for o, v in NINE['E'][k].items() if int(o) > 7)
+    prow.append([f'$C_{k}$', str(req)] + cells)
 ptable = latex_table('tab:poles',
-                     'Pole orders for $\\gamma_7$. The required order is $2k - 6$. $E_k(o)$ bounds the order of '
-                     'the pole of $C_k$ at a primitive $o$-th root of unity. Its maximum over all $o \\notin '
-                     '\\{1, 2, 3\\}$, attained at $o = 4$, is below the required order, so no other roots contribute.',
-                     'lrrrrr', ['', 'required', '$E_k(1)$', '$E_k(2)$', '$E_k(3)$', '$\\max_{o \\ne 1,2,3} E_k(o)$'],
-                     [prow])
+                     'Pole orders for $\\gamma_9$. The required order is $2k - 8$. The entries are the bounds $E_k(o)$ on '
+                     'the order of the pole of $C_k$ at a primitive $o$-th root of unity; for $o \\ge 8$ they are all below '
+                     'the required order. Where the bound reaches the required order, the actual order of the pole is '
+                     'given in parentheses, or a dash if it is below the required order.',
+                     'lrrrrrrrr', ['', 'required'] + [f'$o = {o}$' for o in range(1, 8)], [prow])
 
 open(os.path.join(HERE, 'tables.md'), 'w').write('\n'.join([tables, ctable, gtable, ptable, nctable]))
 src = open(os.path.join(HERE, 'gamma-paper.md')).read()

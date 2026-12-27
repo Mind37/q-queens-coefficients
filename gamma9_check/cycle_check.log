@@ -1,0 +1,8 @@
+k=2  fitted 3.00000000  exact claim 3.00000000  relative diff 4.4e-16
+k=3  fitted -73.00000000  exact claim -73.00000000  relative diff 0.0e+00
+k=4  fitted 2146.66666667  exact claim 2146.66666667  relative diff -2.2e-16
+k=5  fitted -77754.77777778  exact claim -77754.77777778  relative diff -3.3e-16
+k=6  fitted 3382746.35555555  exact claim 3382746.35555556  relative diff -1.3e-15
+k=7  fitted -172504310.92111164  exact claim -172504310.92111111  relative diff 3.1e-15
+k=8  fitted 10108463684.32881927  exact claim 10108463684.32895470  relative diff -1.3e-14
+k=9  fitted -669905174334.90246582  exact claim -669905174334.85668945  relative diff 6.8e-14

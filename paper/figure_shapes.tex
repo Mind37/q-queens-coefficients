@@ -1,0 +1,67 @@
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}[shift={(0,0)}]
+\draw[gray!45, line width=0.3pt] (0,0) grid (6,6);
+\draw[line width=0.8pt] (0,0) rectangle (6,6);
+\draw[line width=1.3pt] (0.5,4.5) -- (2.5,4.5);
+\draw[line width=1.3pt] (2.5,4.5) -- (5.5,4.5);
+\draw[line width=1.3pt] (2.5,4.5) -- (2.5,0.5);
+\draw[line width=1.3pt] (5.5,4.5) -- (3.5,2.5);
+\fill[black] (0.5,4.5) circle (0.34);
+\draw[line width=0.5pt] (0.5,4.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (0.5,4.5) {1};
+\fill[black] (2.5,4.5) circle (0.34);
+\draw[line width=0.5pt] (2.5,4.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (2.5,4.5) {2};
+\fill[black] (5.5,4.5) circle (0.34);
+\draw[line width=0.5pt] (5.5,4.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (5.5,4.5) {3};
+\fill[black] (2.5,0.5) circle (0.34);
+\draw[line width=0.5pt] (2.5,0.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (2.5,0.5) {4};
+\fill[black] (3.5,2.5) circle (0.34);
+\draw[line width=0.5pt] (3.5,2.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (3.5,2.5) {5};
+\node[font=\small] at (3.0,-0.8) {(a) a tree};
+\node[font=\small] at (3.0,-1.9) {$n^{k+1}$, $k = 5$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\draw[gray!45, line width=0.3pt] (0,0) grid (6,6);
+\draw[line width=0.8pt] (0,0) rectangle (6,6);
+\draw[line width=1.3pt] (1.5,1.5) -- (4.5,1.5);
+\draw[line width=1.3pt] (4.5,1.5) -- (4.5,4.5);
+\draw[line width=1.3pt] (1.5,1.5) -- (4.5,4.5);
+\draw[line width=1.3pt] (1.5,1.5) -- (1.5,3.5);
+\fill[black] (1.5,1.5) circle (0.34);
+\draw[line width=0.5pt] (1.5,1.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (1.5,1.5) {1};
+\fill[black] (4.5,1.5) circle (0.34);
+\draw[line width=0.5pt] (4.5,1.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (4.5,1.5) {2};
+\fill[black] (4.5,4.5) circle (0.34);
+\draw[line width=0.5pt] (4.5,4.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (4.5,4.5) {3};
+\fill[black] (1.5,3.5) circle (0.34);
+\draw[line width=0.5pt] (1.5,3.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (1.5,3.5) {4};
+\node[font=\small] at (3.0,-0.8) {(b) a cycle};
+\node[font=\small] at (3.0,-1.9) {$n^{k}$, $k = 4$};
+\end{scope}
+\begin{scope}[shift={(16.8,0)}]
+\draw[gray!45, line width=0.3pt] (0,0) grid (6,6);
+\draw[line width=0.8pt] (0,0) rectangle (6,6);
+\draw[dashed, line width=0.9pt] (0,2.5) -- (6,2.5);
+\draw[dashed, line width=0.9pt] (2.5,0) -- (2.5,6);
+\draw[line width=1.3pt] (2.5,2.5) -- (4.5,4.5);
+\fill[black] (4.5,4.5) circle (0.34);
+\draw[line width=0.5pt] (4.5,4.5) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (4.5,4.5) {3};
+\fill[gray!55] (2.67,2.67) circle (0.34);
+\draw[line width=0.5pt] (2.67,2.67) circle (0.34);
+\node[black, font=\scriptsize\bfseries] at (2.67,2.67) {};
+\fill[black] (2.44,2.44) circle (0.34);
+\draw[line width=0.5pt] (2.44,2.44) circle (0.34);
+\node[white, font=\scriptsize\bfseries] at (2.44,2.44) {12};
+\node[font=\small] at (3.0,-0.8) {(c) two queens on one square};
+\node[font=\small] at (3.0,-1.9) {$n^{k}$, $k = 3$, weight $\frac12$};
+\end{scope}
+\end{tikzpicture}

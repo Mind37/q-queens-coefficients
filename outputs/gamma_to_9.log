@@ -1,0 +1,13 @@
+C_8: poles of order >= 8 possible at orders [1, 2, 3, 4]; actual pole orders there: 1: [10], 2: [None], 3: [None], 4: [None]
+C_7: poles of order >= 6 possible at orders [1, 2, 3, 4, 5, 6, 7]; actual pole orders there: 1: [9], 2: [6], 3: [None], 4: [None], 5: [None], 6: [None], 7: [None]
+C_6: poles of order >= 4 possible at orders [1, 2, 3, 4, 5, 6]; actual pole orders there: 1: [8], 2: [5], 3: [4], 4: [None], 5: [None], 6: [None]
+c_{k,0} and c_{k,1}, k <= 8: engine = tree formula and one-cycle formula
+theta_{i,m}, i <= 7, equal gamma_from_connected.py: True
+q = 2: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [5, 0, 0, 0, 0, 0, 0, 0]
+q = 3: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [7, 2, 0, 0, 0, 0, 0, 0]
+q = 4: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [9, 4, 2, 0, 0, 0, 0, 0]
+q = 5: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [11, 6, 4, 2, 2, 0, 0, 0]
+q = 6: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [13, 8, 6, 4, 4, 2, 2, 2]
+q = 7: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [15, 10, 8, 6, 6, 4, 4, 4]
+q = 8: gamma_0..gamma_9 equal the generating function on all residues: True;  exponents of Phi_1..Phi_8 in D_q: [17, 12, 10, 8, 8, 6, 6, 6]
+ALL MATCH

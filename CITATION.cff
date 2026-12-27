@@ -1,10 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "The top eight coefficients of the q-queens counting quasipolynomial, for every q: paper, code and data"
+title: "The top ten coefficients of the q-queens counting quasipolynomial, for every q: paper, code and data"
 authors:
   - family-names: Parker
     given-names: Bill
-    affiliation: Mind37
+    affiliation: Mind37 LLC
+  - family-names: Arellano
+    given-names: Gabriel
+    affiliation: Oikobit LLC
 type: software
 license: MIT
 doi: "10.5281/zenodo.25072431"
@@ -19,8 +22,8 @@ identifiers:
     value: "10.5281/zenodo.25073358"
     description: "Version 1.0.3"
 repository-code: "https://github.com/Mind37/q-queens-coefficients"
-version: "1.0.3"
-date-released: "2026-12-10"
+version: "2.0.0"
+date-released: "2026-12-27"
 keywords:
   - nonattacking queens
   - quasipolynomial

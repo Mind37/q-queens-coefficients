@@ -81,6 +81,50 @@ $i$ & $m$ & $\theta_{i,m}(n)$ \\
 \begin{table}[htbp]
 \centering
 \small
+\caption{Queens: $\theta_{i,m}(n)$ for $i = 8, 9$. Here $\chi(n) = 0, 1, -1$ for $n \equiv 0, 1, 2 \pmod 3$, and $\kappa(n) = 2, 0, -1, -1, 0$ for $n \equiv 0, 1, 2, 3, 4 \pmod 5$.}\label{tab:q89}
+\vspace{4pt}
+\begin{tabular}{rrl}
+\toprule
+$i$ & $m$ & $\theta_{i,m}(n)$ \\
+\midrule
+8 & 4 & $95/18 - (7/2)\,(-1)^n - (16/9)\,[3\mid n] + (20/27)\,\chi(n)$ \\
+ & 5 & $1775959/432 - (5479/48)\,(-1)^n - (616/27)\,[3\mid n]$ \\
+ & 6 & $272425639921/3969000 - (1319/8)\,(-1)^n - (80/27)\,[3\mid n]$ \\
+ & 7 & $1388618655037699/5715360000 - (37061/720)\,(-1)^n$ \\
+ & 8 & $56751849166331/174960000 - (805/144)\,(-1)^n$ \\
+ & 9 & $6825806088179/32659200 - (125/648)\,(-1)^n$ \\
+ & 10 & $128920475689/1749600$ \\
+ & 11 & $744974346563/48988800$ \\
+ & 12 & $8495080169/4478976$ \\
+ & 13 & $8917975/62208$ \\
+ & 14 & $3562625/559872$ \\
+ & 15 & $190625/1259712$ \\
+ & 16 & $78125/52907904$ \\
+\addlinespace
+9 & 5 & $-4337191/2160 + (10475/48)\,(-1)^n + (3164/27)\,[3\mid n] - (748/81)\,\chi(n)$ \\
+ &  & $\quad{} + (29/2)\,\cos(\pi n/2) + 2\,\sin(\pi n/2) + (8/5)\,\kappa(n)$ \\
+ & 6 & $-618913448693/4762800 + (197749/144)\,(-1)^n + (52832/243)\,[3\mid n] - (100/81)\,\chi(n)$ \\
+ & 7 & $-1102596137176216363/1100206800000 + (523217/384)\,(-1)^n + (3812/81)\,[3\mid n]$ \\
+ & 8 & $-1738743941986834423/720135360000 + (79411/180)\,(-1)^n + (200/81)\,[3\mid n]$ \\
+ & 9 & $-8018676324707445161/3086294400000 + (631153/10368)\,(-1)^n$ \\
+ & 10 & $-3001156564021933/2020788000 + (9575/2592)\,(-1)^n$ \\
+ & 11 & $-41681016525581/83980800 + (625/7776)\,(-1)^n$ \\
+ & 12 & $-18829324588259/183708000$ \\
+ & 13 & $-79214201065/5878656$ \\
+ & 14 & $-45887666695/40310784$ \\
+ & 15 & $-307736875/5038848$ \\
+ & 16 & $-23474375/11757312$ \\
+ & 17 & $-953125/26453952$ \\
+ & 18 & $-390625/1428513408$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+```
+
+```{=latex}
+\begin{table}[htbp]
+\centering
+\small
 \caption{Nightriders: $\theta_{i,m}(n)$ for $i \le 3$. The rows for $i \le 2$ reproduce Part V; the constant part of $\gamma_3$ is new.}\label{tab:n13}
 \vspace{4pt}
 \begin{tabular}{rrl}
@@ -107,7 +151,7 @@ $i$ & $m$ & $\theta_{i,m}(n)$ \\
 \begin{table}[htbp]
 \centering
 \small
-\caption{Queens: the connected coefficients $c_{k,t}(n)$, the coefficient of $n^{k+1-t}$ in $C_k(n)$, used for $\gamma_0, \dots, \gamma_7$: those with $t \le 8 - k$. $C_1(n) = n^2$; coefficients not listed for $k \le 3$ are zero.}\label{tab:ckt}
+\caption{Queens: the connected coefficients $c_{k,t}(n)$, the coefficient of $n^{k+1-t}$ in $C_k(n)$, used for $\gamma_0, \dots, \gamma_9$: those with $t \le 10 - k$. $C_1(n) = n^2$; coefficients not listed for $k \le 4$ are zero. Here $\chi(n) = 0, 1, -1$ for $n \equiv 0, 1, 2 \pmod 3$, and $\kappa(n) = 2, 0, -1, -1, 0$ for $n \equiv 0, 1, 2, 3, 4 \pmod 5$.}\label{tab:ckt}
 \vspace{4pt}
 \begin{tabular}{rrl}
 \toprule
@@ -129,20 +173,35 @@ $k$ & $t$ & $c_{k,t}(n)$ \\
  & 2 & $-37324/9$ \\
  & 3 & $11954/3 - 60\,(-1)^n$ \\
  & 4 & $-24388/15 + 168\,(-1)^n + (128/3)\,[3\mid n]$ \\
+ & 5 & $380/3 - 84\,(-1)^n - (128/3)\,[3\mid n] + (160/9)\,\chi(n)$ \\
 \addlinespace
 5 & 0 & $33553/3$ \\
  & 1 & $-699793/9$ \\
  & 2 & $13692923/54$ \\
  & 3 & $-12751820/27 + 2370\,(-1)^n$ \\
+ & 4 & $4438405/9 - 13665\,(-1)^n - (24640/9)\,[3\mid n]$ \\
+ & 5 & $-4337101/18 + (52365/2)\,(-1)^n + (126560/9)\,[3\mid n] - (29920/27)\,\chi(n)$ \\
+ &  & $\quad{} + 1740\,\cos(\pi n/2) + 240\,\sin(\pi n/2) + 192\,\kappa(n)$ \\
 \addlinespace
 6 & 0 & $-340864$ \\
  & 1 & $152223586/45$ \\
  & 2 & $-15523523014/945$ \\
+ & 3 & $1081377759809/22050 - (209925/2)\,(-1)^n$ \\
+ & 4 & $-617928981608/6615 + 973310\,(-1)^n + (4117120/27)\,[3\mid n]$ \\
 \addlinespace
 7 & 0 & $51842363/4$ \\
  & 1 & $-155253879829/900$ \\
+ & 2 & $1308707592988699/1134000$ \\
+ & 3 & $-1082728541800703863/218295000 + (42396837/8)\,(-1)^n$ \\
 \addlinespace
 8 & 0 & $-5325813865/9$ \\
+ & 1 & $307044584411492/30375$ \\
+ & 2 & $-1578448224129546823/17860500$ \\
+\addlinespace
+9 & 0 & $315730076277/10$ \\
+ & 1 & $-5697543507717955661/8505000$ \\
+\addlinespace
+10 & 0 & $-21218347318726/11$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -178,15 +237,15 @@ $\{2, 2, 2, 2\}$ & 8 & $1/384$ & $10000/81$ & $625/1944$ \\
 \begin{table}[htbp]
 \centering
 \small
-\caption{Pole orders for $\gamma_7$. The required order is $2k - 6$. $E_k(o)$ bounds the order of the pole of $C_k$ at a primitive $o$-th root of unity. Its maximum over all $o \notin \{1, 2, 3\}$, attained at $o = 4$, is below the required order, so no other roots contribute.}\label{tab:poles}
+\caption{Pole orders for $\gamma_9$. The required order is $2k - 8$. The entries are the bounds $E_k(o)$ on the order of the pole of $C_k$ at a primitive $o$-th root of unity; for $o \ge 8$ they are all below the required order. Where the bound reaches the required order, the actual order of the pole is given in parentheses, or a dash if it is below the required order.}\label{tab:poles}
 \vspace{4pt}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
- & required & $E_k(1)$ & $E_k(2)$ & $E_k(3)$ & $\max_{o \ne 1,2,3} E_k(o)$ \\
+ & required & $o = 1$ & $o = 2$ & $o = 3$ & $o = 4$ & $o = 5$ & $o = 6$ & $o = 7$ \\
 \midrule
-$C_6$ & 6 & 8 & 7 & 6 & 5 \\
-$C_7$ & 8 & 9 & 9 & 7 & 7 \\
-$C_8$ & 10 & 10 & 10 & 9 & 9 \\
+$C_6$ & 4 & 8 (8) & 7 (5) & 6 (4) & 5 (--) & 4 (--) & 4 (--) & 3 \\
+$C_7$ & 6 & 9 (9) & 9 (6) & 7 (--) & 7 (--) & 6 (--) & 6 (--) & 6 (--) \\
+$C_8$ & 8 & 10 (10) & 10 (--) & 9 (--) & 9 (--) & 7 & 7 & 7 \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,0 +1,4 @@
+k=8     halved: s = 1.171e+08
+k=8 not halved: s = -4.481e+09
+k=9     halved: s = -2.042e+08
+k=9 not halved: s = 2.825e+11

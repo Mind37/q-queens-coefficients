@@ -1,0 +1,15 @@
+p=1208925819614629788431761: theta_8, 60 residues x m = 0..18, mismatches: 0
+p=1208925819614629788431761: theta_9, 60 residues x m = 0..18, mismatches: 0
+p=1208925819614629788431761: theta_8 of ../gamma_to_9.json, mismatches: 0
+p=1208925819614629788431761: theta_9 of ../gamma_to_9.json, mismatches: 0
+p=1208925819614633513112721: theta_8, 60 residues x m = 0..18, mismatches: 0
+p=1208925819614633513112721: theta_9, 60 residues x m = 0..18, mismatches: 0
+p=1208925819614633513112721: theta_8 of ../gamma_to_9.json, mismatches: 0
+p=1208925819614633513112721: theta_9 of ../gamma_to_9.json, mismatches: 0
+
+multiplicity of Phi_o in D_q (2q-8 in the last column)
+4 {1: 9, 2: 4, 3: 2, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0} 0
+5 {1: 11, 2: 6, 3: 4, 4: 2, 5: 2, 6: 0, 7: 0, 8: 0, 9: 0} 2
+6 {1: 13, 2: 8, 3: 6, 4: 4, 5: 4, 6: 2, 7: 2, 8: 2, 9: 0} 4
+7 {1: 15, 2: 10, 3: 8, 4: 6, 5: 6, 6: 4, 7: 4, 8: 4, 9: 2} 6
+8 {1: 17, 2: 12, 3: 10, 4: 8, 5: 8, 6: 6, 7: 6, 8: 6, 9: 4} 8
