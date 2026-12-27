@@ -4,7 +4,7 @@
 
 Archived at Zenodo: [10.5281/zenodo.25072431](https://doi.org/10.5281/zenodo.25072431) always resolves to the latest
 version.
-- **Version 2.0.0** extends the results from γ₇ to γ₉, and is by Bill Parker and Gabriel Arellano. It adds formulas for
+- **Version 2.0.0**, [10.5281/zenodo.25697008](https://doi.org/10.5281/zenodo.25697008), extends the results from γ₇ to γ₉, and is by Bill Parker and Gabriel Arellano. It adds formulas for
   the top two coefficients of every C_k, the exponents of Φ₄ to Φ₈ in the denominator, an exact verification of the
   coefficients for q ≤ 8, and the programs in `gamma9_check/`.
 - **Version 1.0.3**, [10.5281/zenodo.25073358](https://doi.org/10.5281/zenodo.25073358), revises the paper after review: fuller explanations (component factorisation, pole-order bounds,
